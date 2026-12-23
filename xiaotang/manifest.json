@@ -14,6 +14,8 @@
   "hosts": [
     "bikamanhuaapp.com",
     "www.bikamanhuaapp.com",
+    "xiaobingduanju.com",
+    "www.xiaobingduanju.com",
     "cdn.kubokjcdn.com",
     "dbsegppl939ic.cloudfront.net"
   ],
@@ -21,5 +23,5 @@
   "name": "小唐短剧",
   "runtime": "js",
   "shortDrama": true,
-  "version": "1.0.318"
+  "version": "1.0.319"
 }
