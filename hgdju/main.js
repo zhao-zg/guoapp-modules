@@ -1,3 +1,4 @@
+// 黄瓜短剧 2.0.2 封面修复：api2+coverDecrypt（封面 pic.utukdp.cn AES 加密，宿主按规则解密），其余与 2.0.0 一致
 // 黄瓜短剧 2.0.0 全面重构（基于 1.2.0 的站点结构、解析与缓存分层）
 // 1.2.0 已失效三处：主域 hgdju.com 301 搬到 hgaihub.com（白名单没有）、
 // 站点改 playbackShell 后 epPlaySrcs/videoSrc 为空（取流必失败）、封面域轮换。
@@ -1094,6 +1095,23 @@ function lines() {
   };
 }
 
+
+// 2.0.2 封面修复：封面 pic.utukdp.cn 已变 AES 加密字节，按小果2.0.7契约 api2 + capabilities 声明
+// coverDecrypt，宿主调用 JS 导出的 coverDecrypt(address) 取 AES-CBC 规则后自行解密；明文/未知地址返回 null。
+function coverDecrypt(address) {
+  const text = typeof address === "string" ? address.trim() : "";
+  if (text === "") return null;
+  const normalized = text.startsWith("//") ? "https:" + text : text;
+  if (!/^https?:\/\//i.test(normalized)) return null;
+  if (normalized.toLowerCase().indexOf("utukdp.cn") === -1) return null;
+  return {
+    type: "aes-cbc",
+    key: "66356439363564663735333336323730",
+    iv: "39376236303339346162633266626531",
+    padding: "pkcs7"
+  };
+}
+
 module.exports = {
   categories: categories,
   validCategory: validCategory,
@@ -1105,6 +1123,7 @@ module.exports = {
   validRecommendation: validRecommendation,
   recommendations: recommendations,
   coverAddress: coverAddress,
+  coverDecrypt: coverDecrypt,
   needsExtraMetadata: needsExtraMetadata,
   extraMetadata: extraMetadata,
   catalogState: catalogState,

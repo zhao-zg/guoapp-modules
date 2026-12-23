@@ -1,7 +1,7 @@
 const baseUrl = "https://attract.zqpjyyqv.cc";
-const transitUrl = "https://ygdj37.com"; // 2026-12-17 官网最新地址 ygdj37，正式后缀 jihhwozu.cc、备用 qhemhxzm.cc
-const backupSites = ["https://779aa4.jihhwozu.cc", "https://65aa50.jihhwozu.cc", "https://15d782.jihhwozu.cc", "https://71f7e2.qhemhxzm.cc", "https://7a7de9.qhemhxzm.cc", "https://654c68.qhemhxzm.cc", "https://3bcf30.jledfrav.cc", "https://7c8e72.jledfrav.cc", "https://752d9a.jledfrav.cc", "https://c0c6b0.sazilvyz.cc", "https://51aaac.sazilvyz.cc", "https://11719f.sazilvyz.cc", "https://5be356.jledfrav.cc", "https://ce71bb.jledfrav.cc", "https://d168be.jledfrav.cc", "https://63cf6f.sazilvyz.cc", "https://df0a7e.sazilvyz.cc", "https://faa09b.sazilvyz.cc", "https://0fb40b.zdqswtdh.cc", "https://16e374.zdqswtdh.cc", "https://be6a09.zdqswtdh.cc", "https://a68b0e.zdqswtdh.cc", "https://e6f62c.gfuheazt.cc", "https://ac46fe.gfuheazt.cc", "https://7dedb4.gfuheazt.cc", "https://db8553.gfuheazt.cc", "https://3b38e7.gfuheazt.cc", "https://462fad.gfuheazt.cc", "https://fa8a89.gfuheazt.cc", "https://e68330.gfuheazt.cc", "https://bcb125.gfuheazt.cc", "https://cee18a.gfuheazt.cc", "https://63b8a6.gfuheazt.cc", "https://0fec10.gfuheazt.cc", "https://62cbce.tgmzhrezy.cc", "https://089644.tgmzhrezy.cc", "https://81c901.tgmzhrezy.cc", "https://cb0fcc.zqpjyyqv.cc", "https://62a110.zqpjyyqv.cc", "https://00af22.zqpjyyqv.cc", "https://1d449b.gfbyhxcr.cc", "https://caa9b8.gfbyhxcr.cc", "https://409ed6.gfbyhxcr.cc", "https://attract.qktdibqh.cc"];
-const aliases = ["yeguo", "jihhwozu.cc", "qhemhxzm.cc", "ygdj37.com", "www.ygdj37.com", "ygdj36.com", "www.ygdj36.com", "jledfrav.cc", "sazilvyz.cc", "zdqswtdh.cc", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "ygdj35.com", "www.ygdj35.com", "ygdj34.com", "www.ygdj34.com", "attract.zqpjyyqv.cc", "db8553.gfuheazt.cc", "3b38e7.gfuheazt.cc", "462fad.gfuheazt.cc", "fa8a89.gfuheazt.cc", "e68330.gfuheazt.cc", "bcb125.gfuheazt.cc", "cee18a.gfuheazt.cc", "63b8a6.gfuheazt.cc", "0fec10.gfuheazt.cc", "attract.qktdibqh.cc", "7cd39b.qktdibqh.cc", "attract.qpvqrlnn.cc", "yeguodj.com", "www.yeguodj.com"];
+const transitUrl = "https://ygdj39.com"; // 2026-12-22 线路后缀轮换 qzbidsdw.cc→hiulzpzk.cc（同 1.8.6 修直连），gtlazhgs.cc 后备；1.8.8 修直连版 api2+coverDecrypt 不变
+const backupSites = ["https://779aa4.hiulzpzk.cc", "https://65aa50.hiulzpzk.cc", "https://15d782.hiulzpzk.cc", "https://71f7e2.hiulzpzk.cc", "https://7a7de9.hiulzpzk.cc", "https://654c68.hiulzpzk.cc", "https://779aa4.qzbidsdw.cc", "https://65aa50.qzbidsdw.cc", "https://15d782.qzbidsdw.cc", "https://71f7e2.qzbidsdw.cc", "https://7a7de9.qzbidsdw.cc", "https://654c68.qzbidsdw.cc", "https://123.gtlazhgs.cc", "https://6917.gtlazhgs.cc", "https://779aa4.jihhwozu.cc", "https://65aa50.jihhwozu.cc", "https://15d782.jihhwozu.cc", "https://71f7e2.qhemhxzm.cc", "https://7a7de9.qhemhxzm.cc", "https://654c68.qhemhxzm.cc", "https://3bcf30.jledfrav.cc", "https://7c8e72.jledfrav.cc", "https://752d9a.jledfrav.cc", "https://c0c6b0.sazilvyz.cc", "https://51aaac.sazilvyz.cc", "https://11719f.sazilvyz.cc", "https://5be356.jledfrav.cc", "https://ce71bb.jledfrav.cc", "https://d168be.jledfrav.cc", "https://63cf6f.sazilvyz.cc", "https://df0a7e.sazilvyz.cc", "https://faa09b.sazilvyz.cc", "https://0fb40b.zdqswtdh.cc", "https://16e374.zdqswtdh.cc", "https://be6a09.zdqswtdh.cc", "https://a68b0e.zdqswtdh.cc", "https://e6f62c.gfuheazt.cc", "https://ac46fe.gfuheazt.cc", "https://7dedb4.gfuheazt.cc", "https://db8553.gfuheazt.cc", "https://3b38e7.gfuheazt.cc", "https://462fad.gfuheazt.cc", "https://fa8a89.gfuheazt.cc", "https://e68330.gfuheazt.cc", "https://bcb125.gfuheazt.cc", "https://cee18a.gfuheazt.cc", "https://63b8a6.gfuheazt.cc", "https://0fec10.gfuheazt.cc", "https://62cbce.tgmzhrezy.cc", "https://089644.tgmzhrezy.cc", "https://81c901.tgmzhrezy.cc", "https://cb0fcc.zqpjyyqv.cc", "https://62a110.zqpjyyqv.cc", "https://00af22.zqpjyyqv.cc", "https://1d449b.gfbyhxcr.cc", "https://caa9b8.gfbyhxcr.cc", "https://409ed6.gfbyhxcr.cc", "https://attract.qktdibqh.cc"];
+const aliases = ["yeguo", "hiulzpzk.cc", "fdeizvfw.cc", "cghhqca.cc", "qzbidsdw.cc", "gtlazhgs.cc", "ygdj39.com", "www.ygdj39.com", "ygdj38.com", "www.ygdj38.com", "jihhwozu.cc", "qhemhxzm.cc", "ygdj37.com", "www.ygdj37.com", "ygdj36.com", "www.ygdj36.com", "jledfrav.cc", "sazilvyz.cc", "zdqswtdh.cc", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "ygdj35.com", "www.ygdj35.com", "ygdj34.com", "www.ygdj34.com", "attract.zqpjyyqv.cc", "db8553.gfuheazt.cc", "3b38e7.gfuheazt.cc", "462fad.gfuheazt.cc", "fa8a89.gfuheazt.cc", "e68330.gfuheazt.cc", "bcb125.gfuheazt.cc", "cee18a.gfuheazt.cc", "63b8a6.gfuheazt.cc", "0fec10.gfuheazt.cc", "attract.qktdibqh.cc", "7cd39b.qktdibqh.cc", "attract.qpvqrlnn.cc", "yeguodj.com", "www.yeguodj.com"];
 // 站点 2026-12-09 前又换域：*.qktdibqh.cc / *.jsohgido.cc / *.qpvqrlnn.cc 全部 301 到 *.zqpjyyqv.cc，
 // 永久域中转页（ygdj15.com）新发线路落在 zqpjyyqv.cc / gfbyhxcr.cc / wgrzieey.cc。
 // 2026-12-10 新增中转页 ygdj34.com，新发线路多出 tgmzhrezy.cc 后缀。
@@ -14,7 +14,7 @@ const aliases = ["yeguo", "jihhwozu.cc", "qhemhxzm.cc", "ygdj37.com", "www.ygdj3
 // 2026-12-15 正式线路换到 jledfrav.cc、备用 sazilvyz.cc（各三条），写进内置表省冷启动发现。
 // 2026-12-15 晚 ygdj35 最新35线路：后缀不变，主机换新 3bcf30/7c8e72/752d9a.jledfrav.cc + c0c6b0/51aaac/11719f.sazilvyz.cc，置 backupSites 前部，旧主机保留其后。
 // 白名单必须带新后缀，否则重定向后的请求被宿主拦下，线路发现只能退到已失效的死域。
-const activeSuffixes = [".jihhwozu.cc", ".qhemhxzm.cc", ".jledfrav.cc", ".sazilvyz.cc", ".zdqswtdh.cc", ".gfuheazt.cc", ".tgmzhrezy.cc", ".zqpjyyqv.cc", ".gfbyhxcr.cc", ".rqhfyrhu.cc", ".wgrzieey.cc", ".qktdibqh.cc", ".jsohgido.cc", ".ukbitjmg.cc", ".wgssxzmb.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc", ".ucqmdens.cc", ".inwjhpwd.cc", ".ocdjlxow.cc", ".shuifeng.cc", ".ovnsxqqi.cc", ".qpvqrlnn.cc"];
+const activeSuffixes = [".hiulzpzk.cc", ".fdeizvfw.cc", ".cghhqca.cc", ".qzbidsdw.cc", ".gtlazhgs.cc", ".jihhwozu.cc", ".qhemhxzm.cc", ".jledfrav.cc", ".sazilvyz.cc", ".zdqswtdh.cc", ".gfuheazt.cc", ".tgmzhrezy.cc", ".zqpjyyqv.cc", ".gfbyhxcr.cc", ".rqhfyrhu.cc", ".wgrzieey.cc", ".qktdibqh.cc", ".jsohgido.cc", ".ukbitjmg.cc", ".wgssxzmb.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc", ".ucqmdens.cc", ".inwjhpwd.cc", ".ocdjlxow.cc", ".shuifeng.cc", ".ovnsxqqi.cc", ".qpvqrlnn.cc"];
 const userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
 const filterFields = ["theme", "setting", "background", "time"];
 const accessTtlMs = 6 * 60 * 60 * 1000;
@@ -762,7 +762,7 @@ function discoverConfiguration(excludeSites) {
 // 解码、解析、分集、播放的原有逻辑一行不动。
 const probeHome = "https://yeguodj.com";
 const probeHomeMirror = "https://www.yeguodj.com";
-const probeTransitSeeds = ["https://ygdj37.com", "https://ygdj36.com", "https://ygdj35.com", "https://ygdj34.com", "https://ygdj33.com", "https://ygdj15.com", "https://ygdj32.com", "https://ygdj7.com"];
+const probeTransitSeeds = ["https://ygdj39.com", "https://ygdj38.com", "https://ygdj37.com", "https://ygdj36.com", "https://ygdj35.com", "https://ygdj34.com", "https://ygdj33.com", "https://ygdj15.com", "https://ygdj32.com", "https://ygdj7.com"];
 const probePoolKey = "line-pool-v107";
 const probeBeatKey = "line-beat-v107";
 const probeTransitKey = "line-transit-v107";
@@ -1646,7 +1646,7 @@ function mediaQuality(resolution) {
   return Math.min(width.value, height.value);
 }
 
-// 野果封面为 AES-CBC 加密图，app 凭 coverDecrypt 规则解密显示（2026-12-14 对照第三方 2.0.0 补齐）。
+// 2.0.7 契约：api2 + capabilities 声明 coverDecrypt，宿主调用 JS 导出的 coverDecrypt(address) 取规则后自行解密。
 const coverDecryptRule = {
   type: "aes-cbc",
   key: "66356439363564663735333336323730",
@@ -1677,128 +1677,10 @@ function coverDecrypt(address) {
   };
 }
 
-// 通用封面解密器：抓加密图 -> AES-ECB/CBC 解密 -> data URL。规则由各模块传入。
-var __sbox = null, __invSbox = null;
-function __initSbox() {
-  if (__sbox) return;
-  __sbox = new Array(256); __invSbox = new Array(256);
-  var p = 1, q = 1;
-  do {
-    p = p ^ ((p << 1) & 0xff) ^ (p & 0x80 ? 0x1b : 0);
-    q ^= (q << 1) & 0xff; q ^= (q << 2) & 0xff; q ^= (q << 4) & 0xff;
-    q &= 0xff;
-    if (q & 0x80) q ^= 0x09;
-    q &= 0xff;
-    var x = q, s = q;
-    for (var i = 0; i < 4; i++) { x = ((x << 1) | (x >> 7)) & 0xff; s ^= x; }
-    s = (s ^ 0x63) & 0xff;
-    __sbox[p] = s; __invSbox[s] = p;
-  } while (p !== 1);
-  __sbox[0] = 0x63; __invSbox[0x63] = 0;
-}
-function __expandKey(key) {
-  __initSbox();
-  var w = new Array(176);
-  for (var i = 0; i < 16; i++) w[i] = key[i];
-  var rcon = 1;
-  for (var i = 16; i < 176; i += 4) {
-    var t = [w[i-4], w[i-3], w[i-2], w[i-1]];
-    if (i % 16 === 0) {
-      t = [__sbox[t[1]] ^ rcon, __sbox[t[2]], __sbox[t[3]], __sbox[t[0]]];
-      rcon = ((rcon << 1) ^ (rcon & 0x80 ? 0x1b : 0)) & 0xff;
-    }
-    for (var j = 0; j < 4; j++) w[i+j] = w[i-16+j] ^ t[j];
-  }
-  return w;
-}
-function __xtime(a) { return ((a << 1) ^ (a & 0x80 ? 0x1b : 0)) & 0xff; }
-function __mul(a, b) { var r = 0; while (b) { if (b & 1) r ^= a; a = __xtime(a); b >>= 1; } return r; }
-function __decryptBlock(block, w) {
-  var s = block.slice();
-  function addRound(r) { for (var i = 0; i < 16; i++) s[i] ^= w[r*16+i]; }
-  function invShiftRows() {
-    var t = s.slice();
-    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) s[c*4+r] = t[((c-r+4)%4)*4+r];
-  }
-  function invSubBytes() { for (var i = 0; i < 16; i++) s[i] = __invSbox[s[i]]; }
-  function invMixColumns() {
-    for (var c = 0; c < 4; c++) {
-      var a = s.slice(c*4, c*4+4);
-      s[c*4]   = __mul(a[0],14) ^ __mul(a[1],11) ^ __mul(a[2],13) ^ __mul(a[3],9);
-      s[c*4+1] = __mul(a[0],9)  ^ __mul(a[1],14) ^ __mul(a[2],11) ^ __mul(a[3],13);
-      s[c*4+2] = __mul(a[0],13) ^ __mul(a[1],9)  ^ __mul(a[2],14) ^ __mul(a[3],11);
-      s[c*4+3] = __mul(a[0],11) ^ __mul(a[1],13) ^ __mul(a[2],9)  ^ __mul(a[3],14);
-    }
-  }
-  addRound(10);
-  for (var round = 9; round >= 1; round--) { invShiftRows(); invSubBytes(); addRound(round); invMixColumns(); }
-  invShiftRows(); invSubBytes(); addRound(0);
-  return s;
-}
-function aesDecryptBytes(data, key, iv, mode) {
-  var w = __expandKey(key);
-  var out = new Array(data.length);
-  var prev = iv ? iv.slice() : new Array(16).fill(0);
-  for (var off = 0; off < data.length; off += 16) {
-    var block = data.slice(off, off + 16);
-    var dec = __decryptBlock(block, w);
-    for (var i = 0; i < 16; i++) out[off+i] = mode === "cbc" ? dec[i] ^ prev[i] : dec[i];
-    prev = block;
-  }
-  var pad = out[out.length - 1];
-  if (pad >= 1 && pad <= 16) out.length -= pad;
-  return out;
-}
-function bytesToBase64(bytes) {
-  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  var out = "";
-  for (var i = 0; i < bytes.length; i += 3) {
-    var a = bytes[i], b = i+1 < bytes.length ? bytes[i+1] : 0, c = i+2 < bytes.length ? bytes[i+2] : 0;
-    out += chars[a >> 2] + chars[((a & 3) << 4) | (b >> 4)] +
-      (i+1 < bytes.length ? chars[((b & 15) << 2) | (c >> 6)] : "=") +
-      (i+2 < bytes.length ? chars[c & 63] : "=");
-  }
-  return out;
-}
-function decryptCoverToDataUrl(url, rule) {
-  var res = host.fetch({ method: "GET", url: url, headers: { "User-Agent": userAgent }, limit: 8 << 20, timeoutMs: 15000, direct: true, followRedirects: true });
-  if (!res || typeof res.body !== "string" || res.body.length === 0) return "";
-  var body = res.body;
-  var bytes = new Array(body.length);
-  for (var i = 0; i < body.length; i++) bytes[i] = body.charCodeAt(i) & 0xff;
-  if (bytes.length % 16 !== 0) return "";
-  var key = [];
-  for (var i = 0; i < rule.key.length; i += 2) key.push(parseInt(rule.key.substr(i, 2), 16));
-  var iv = [];
-  for (var i = 0; i < (rule.iv || "").length; i += 2) iv.push(parseInt(rule.iv.substr(i, 2), 16));
-  var plain = aesDecryptBytes(bytes, key, iv.length === 16 ? iv : null, rule.type === "aes-cbc" ? "cbc" : "ecb");
-  var mime = "image/jpeg";
-  if (plain[0] === 0x89 && plain[1] === 0x50) mime = "image/png";
-  else if (plain[0] === 0xff && plain[1] === 0xd8) mime = "image/jpeg";
-  else if (plain[0] === 0x47 && plain[1] === 0x49) mime = "image/gif";
-  else return "";
-  return "data:" + mime + ";base64," + bytesToBase64(plain);
-}
-
-
-function coverAddressExport(drama, id) {
-  maybeAutoClean();
-  var cover = drama !== null && typeof drama === "object" ? (drama.cover || drama.coverUrl || "") : "";
-  if (typeof cover !== "string" || cover === "") return cover;
-  try {
-    var rule = coverDecrypt(cover);
-    if (rule) {
-      var dataUrl = decryptCoverToDataUrl(cover, rule);
-      if (dataUrl !== "") return dataUrl;
-    }
-  } catch (error) {}
-  return cover;
-}
 
 module.exports = {
   validCategory,
   coverDecrypt,
-  coverAddress: coverAddressExport,
 
   categories() {
     maybeAutoClean();
@@ -1895,6 +1777,45 @@ module.exports = {
 
   search(page, query) {
     return fetchCatalogPage(page, "", query);
+  },
+
+  validRecommendation(genre, cursor) {
+    return true;
+  },
+
+  recommendations(genre, cursor, seen) {
+    // 1.8.6 补推荐：排除已见，轮换探索列表/周榜/月榜，旧片自动往后翻
+    const exclude = {};
+    if (seen !== null && typeof seen === "object") {
+      for (const key in seen) {
+        if (Object.prototype.hasOwnProperty.call(seen, key)) exclude[key] = true;
+      }
+    }
+    const startPage = cursor ? parseInt(cursor, 10) || 1 : 1;
+    const items = [];
+    const used = {};
+    let lastPage = startPage;
+    for (let round = 0; round < 6 && items.length < 12; round++) {
+      const page = startPage + round;
+      lastPage = page;
+      const batches = [];
+      try { batches.push(fetchCatalogPage(page, "", "").items || []); } catch (e) {}
+      for (const board of ["week", "month"]) {
+        try {
+          const ranked = this.rankingPage ? this.rankingPage(board, page) : null;
+          if (ranked && ranked.items) batches.push(ranked.items.map((r) => r.drama || r));
+        } catch (e) {}
+      }
+      for (const batch of batches) {
+        for (const d of batch) {
+          if (!d || used[d.id] || exclude[d.id] || exclude[d.sourceId]) continue;
+          used[d.id] = true;
+          items.push(d);
+          if (items.length >= 24) break;
+        }
+      }
+    }
+    return { items: items, hasMore: true, cursor: String(lastPage + 1), nextCursor: String(lastPage + 1) };
   },
 
   detail(sourceId) {

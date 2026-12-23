@@ -1,11 +1,12 @@
 {
   "adult": true,
-  "api": 1,
+  "api": 2,
   "baseUrl": "https://aihuangdou.com",
   "capabilities": [
-    "search"
+    "search",
+    "coverDecrypt"
   ],
-  "description": "黄桃短剧：双发布页合并解析+跳板子域自动发现线路，分类页验签选最快并优先永久域；6 分类+动态标签分页、搜索、POST playback 取 HLS；全站免费，卡片与详情标注",
+  "description": "黄桃短剧：双发布页合并解析+跳板子域自动发现线路，分类页验签选最快并优先永久域；6 分类+动态标签分页、搜索、POST playback 取 HLS；全站免费，卡片与详情标注；2.0.2 封面 AES 加密按小果2.0.7契约 api2+capabilities声明coverDecrypt+JS导出coverDecrypt(address)返回AES-CBC规则修封面",
   "hosts": [
     "aihuangdou.com",
     "*.aihuangdou.com",
@@ -64,6 +65,5 @@
   "id": "huangtao",
   "name": "黄桃短剧",
   "runtime": "js",
-  "shortDrama": true,
-  "version": "2.0.1"
+  "version": "2.0.2"
 }

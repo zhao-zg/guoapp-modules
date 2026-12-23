@@ -1,3 +1,4 @@
+// 黄桃短剧 2.0.2 封面修复：api2+coverDecrypt（封面 pic.hfdqcn.cn AES 加密，宿主按规则解密），其余与 2.0.1 一致
 // 黄桃短剧 2.0.0 全面重构（基于 1.0.2 的站点结构与解析选择器）
 // 找线全自动：双发布页合并解析（跳板域+学校子域+forever），候选一律过
 // /ai-duanju/ 分类页验签（必须有 drama-card）才采用；永久域优先、测速封顶、
@@ -666,7 +667,25 @@ function requestPlayback(base, id, want) {
   };
 }
 
+
+// 2.0.2 封面修复：封面 pic.hfdqcn.cn 已变 AES 加密字节，按小果2.0.7契约 api2 + capabilities 声明
+// coverDecrypt，宿主调用 JS 导出的 coverDecrypt(address) 取 AES-CBC 规则后自行解密；明文/未知地址返回 null。
+function coverDecrypt(address) {
+  const text = typeof address === "string" ? address.trim() : "";
+  if (text === "") return null;
+  const normalized = text.startsWith("//") ? "https:" + text : text;
+  if (!/^https?:\/\//i.test(normalized)) return null;
+  if (normalized.toLowerCase().indexOf("hfdqcn.cn") === -1) return null;
+  return {
+    type: "aes-cbc",
+    key: "66356439363564663735333336323730",
+    iv: "39376236303339346162633266626531",
+    padding: "pkcs7"
+  };
+}
+
 module.exports = {
+  coverDecrypt: coverDecrypt,
   categories() {
     return dynamicCats().map((c) => ({ id: c.id, name: c.name }));
   },
