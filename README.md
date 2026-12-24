@@ -30,6 +30,8 @@ guoapp 站源模块的合集仓库，一个仓库发布多个模块。
 - `nunuyy`：全部播放线路返回 000 或 502，无可用媒体。
 - `wenku8`：站点首页公告正式关闭。
 
+按要求移除的模块：`dreamshorts`（DS短劇）。
+
 已按站点迁移修正域名的模块：`komikindo`（komikindo.blog）、`idj-ffv1`（www.882nnn.com）、`yeshe`（huazhouren.net）。被墙、需 Cloudflare 人机验证、需登录（emby/plex/webdav）的模块保留。
 
 已并入商店新版实现的模块：`yeguo`（2.0.0，api 2，带 `coverDecrypt`）、`heitao`（1.0.1）、`taiquan`（1.0.0）。
@@ -42,3 +44,5 @@ guoapp 站源模块的合集仓库，一个仓库发布多个模块。
 - 原 zhao-zg 自有模块：`jinying`、`mdzy`、`mg`、`uku`、`zy360`，以及由 4kvm 仓库迁移来的 `fourkvm`。
 
 内置站源 `hongguo`、`zhibo` 不在本仓库，构建安装包时分别从各自仓库根目录获取。
+
+> AI生成
