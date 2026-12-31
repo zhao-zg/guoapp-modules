@@ -293,6 +293,7 @@ function filters(category) {
 }
 
 function catalogPage(page, category, filters) {
+  if (category === "" || category === null || category === undefined) category = "1";
   if (!validCategory(category)) {
     throw new Error("LIBVIO 没有分类 " + category);
   }
@@ -322,6 +323,11 @@ function catalogPage(page, category, filters) {
       return segment ? encodeURIComponent(segment) : "";
     });
     html = fetchHtml(SITE + "/show/" + encoded.join("-") + ".html");
+  }
+  // The old web catalogue may now serve an app-download landing page.
+  // Do not silently interpret it as an empty category or fetch APKs.
+  if (/\.apk(?:["'?#]|$)/i.test(html) && /libvio\s*[-–]\s*影视资源站/i.test(html)) {
+    throw new Error("LIBVIO 原网页目录已变为应用下载页，现有网页接口不可用");
   }
   var items = cardsFromHtml(html, category);
   var maxPage = maxPageOf(html, kind);

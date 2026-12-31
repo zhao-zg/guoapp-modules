@@ -1,13 +1,12 @@
 {
   "id": "cms-aggregate-video",
   "name": "采集站聚合",
-  "version": "1.0.0",
-  "description": "聚合 29 个 MacCMS 影视采集站及 4 组备用镜像（含极速、新浪、速播、光速、豪华、虎牙），首页支持 20 站轮换池、每页 8 站并发抢答混排 5 站，内置直连与 4 节点 API 中转容灾池（pz.v88.qzz.io + 3 组 1win 转发服务）自适应切换、防脚本超时与友好断网提示，播放页将各采集站直链映射为可切换及自动降级的画质档位。采集站源表及中转代理服务引用致谢：hafrey1/LunaTV-config (https://github.com/hafrey1/LunaTV-config)",
+  "version": "1.0.1",
+  "description": "聚合 29 个 MacCMS 影视采集站及 4 组备用镜像（含极速、新浪、速播、光速、豪华、虎牙），首页支持 20 站轮换池、首页按时间预算获取并混排可用结果，内置直连与 3 节点既有 API 中转容灾池自适应切换、防脚本超时与友好断网提示，播放页将各采集站直链映射为可切换及自动降级的画质档位。采集站源表及中转代理服务引用致谢：hafrey1/LunaTV-config (https://github.com/hafrey1/LunaTV-config)",
   "runtime": "js",
   "api": 1,
   "adult": false,
   "hosts": [
-    "pz.v88.qzz.io",
     "jiashu.1win.eu.org",
     "j.1win.ddns-ip.net",
     "j.1win.ip-ddns.com",
@@ -109,7 +108,7 @@
     "*.bdzybf22.com",
     "*.wgslsw.com"
   ],
-  "baseUrl": "https://pz.v88.qzz.io",
+  "baseUrl": "https://www.mdzyapi.com",
   "browserFetch": false,
   "capabilities": [
     "search"

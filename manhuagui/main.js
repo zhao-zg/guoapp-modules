@@ -196,6 +196,7 @@ function pagerHasMore(html, page) {
 }
 
 function catalogPage(page, category, filtersArg) {
+  if (category === "" || category === null || category === undefined) category = "all";
   if (!validCategory(category)) {
     throw new Error("漫畫櫃沒有分類 " + category);
   }

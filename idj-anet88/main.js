@@ -737,12 +737,13 @@ function fetchHtml(url, referer) {
         },
         timeout: TIMEOUT
       }));
+      if (resp.status < 200 || resp.status >= 300) throw new Error("HTTP " + resp.status);
       const text = str(resp.body);
       if (text.length > best.length) best = text;
       if (text.indexOf("</html>") >= 0) return text;
-      if (resp.status !== 200) lastErr = new Error("HTTP " + resp.status);
     } catch (e) {
       lastErr = e;
+      if (/HTTP\s*(401|403|429|451)\b/i.test(str(e && e.message))) throw e;
     }
   }
   if (best) return best;
@@ -953,8 +954,8 @@ function category(arg) {
       hasMore = pg < total;
     }
   } catch (e) {
-    vods = [];
-    hasMore = false;
+    // A failed request is not an empty catalogue.
+    throw e;
   }
   return {
     items: vods,
@@ -1365,8 +1366,8 @@ function __idjCategories(force) {
       }
     } catch (e) {}
   }
-  var home = __idjCall("home", {}, true);
-  var list = (home && home.categories) || [];
+  // These category IDs are defined locally; do not request the home page for them.
+  var list = categories();
   var out = [];
   var seen = {};
   for (var i = 0; i < list.length; i++) {

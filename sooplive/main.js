@@ -324,6 +324,7 @@ function searchApi(keyword, page, sort, category) {
 }
 
 function catalogPage(page, category, filters) {
+  if (category === "" || category === null || category === undefined) category = "sexy";
   var def = categoryDef(category);
   if (!def) {
     throw new Error("SOOP 沒有分類 " + category);
