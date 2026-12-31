@@ -483,6 +483,7 @@ function pagerMaxPage(html) {
 }
 
 function catalogPage(page, category, filtersArg) {
+  if (category === "" || category === null || category === undefined) category = "all";
   var cat = CATEGORY_MAP[String(category)];
   if (!cat) {
     throw new Error("MyComic 沒有分類 " + category);

@@ -1787,17 +1787,30 @@ function findTagDef(e) {
 function fetchMediaSlice(e, t, r, i) {
   try {
     var a = Math.max(1, Math.floor(Number(i) || 1));
-    if (1 === a) return __hgSyncPromise.resolve(mapListResults(__hgAwait(fetchApiJsonSafe(e, buildTrendingPath(t, r), 7500)), t));
+    if (1 === a) return __hgSyncPromise.resolve(mapListResults(__hgAwait(fetchApiJson(e, buildTrendingPath(t, r), 7500)), t));
     var n = a - 2;
     if (n >= 0 && n < DISCOVER_YEARS.length) {
       var s = DISCOVER_YEARS[n];
-      return __hgSyncPromise.resolve(mapListResults(__hgAwait(fetchApiJsonSafe(e, buildDiscoverPath(t, s, r), 7500)), t));
+      return __hgSyncPromise.resolve(mapListResults(__hgAwait(fetchApiJson(e, buildDiscoverPath(t, s, r), 7500)), t));
     }
     return __hgSyncPromise.resolve([]);
   } catch (__hgError) {
     return __hgSyncPromise.reject(__hgError);
   }
   return __hgSyncPromise.resolve(undefined);
+}
+function fetchMediaSlicePair(host, first, second, page) {
+  var results = [[], []], failed = 0, firstError;
+  var specs = [first, second];
+  for (var i = 0; i < specs.length; i++) {
+    try { results[i] = __hgAwait(fetchMediaSlice(host, specs[i][0], specs[i][1], page)); }
+    catch (error) {
+      if (/HTTP\s*(401|403|429|451)\b/i.test(String(error && error.message || error))) throw error;
+      failed++; if (!firstError) firstError = error;
+    }
+  }
+  if (failed === specs.length) throw firstError;
+  return results;
 }
 function init(e, t) {
   try {
@@ -1878,12 +1891,12 @@ function category(e, t) {
       o = __hgAwait(fetchMediaSlice(t, "tv", u, n));
     } else if ("cn" === r) {
       if ("movie" === i) o = __hgAwait(fetchMediaSlice(t, "movie", "cn", n));else if ("tv" === i) o = __hgAwait(fetchMediaSlice(t, "tv", "cn", n));else {
-        var d = __hgAwait(Promise.all([fetchMediaSlice(t, "movie", "cn", n), fetchMediaSlice(t, "tv", "cn", n)]));
+        var d = fetchMediaSlicePair(t, ["movie", "cn"], ["tv", "cn"], n);
         o = dedupeCards(interleave(d[0], d[1]));
       }
     } else if ("anime" === r) {
       if ("movie" === i) o = __hgAwait(fetchMediaSlice(t, "movie", "16", n));else if ("tv" === i) o = __hgAwait(fetchMediaSlice(t, "tv", "16", n));else {
-        var v = __hgAwait(Promise.all([fetchMediaSlice(t, "tv", "16", n), fetchMediaSlice(t, "movie", "16", n)]));
+        var v = fetchMediaSlicePair(t, ["tv", "16"], ["movie", "16"], n);
         o = dedupeCards(interleave(v[0], v[1]));
       }
     } else if ("variety" === r) o = "99_m" === i ? __hgAwait(fetchMediaSlice(t, "movie", "99", n)) : "99_t" === i ? __hgAwait(fetchMediaSlice(t, "tv", "99", n)) : __hgAwait(fetchMediaSlice(t, "tv", "10764", n));else if ("years" === r) {
@@ -2010,7 +2023,7 @@ function tagVideos(e, t) {
       }
     } else if (s) {
       if (l = DISCOVER_YEARS.length + 1, s.movieGenre && s.tvGenre) {
-        var d = __hgAwait(Promise.all([fetchMediaSlice(t, "movie", s.movieGenre, a), fetchMediaSlice(t, "tv", s.tvGenre, a)]));
+        var d = fetchMediaSlicePair(t, ["movie", s.movieGenre], ["tv", s.tvGenre], a);
         o = dedupeCards(interleave(d[0], d[1]));
       } else s.movieGenre ? o = __hgAwait(fetchMediaSlice(t, "movie", s.movieGenre, a)) : s.tvGenre && (o = __hgAwait(fetchMediaSlice(t, "tv", s.tvGenre, a)));
     } else if (r) {

@@ -719,19 +719,23 @@ function fetchText(url, referer) {
     "Accept": "text/html,application/xhtml+xml,*/*"
   };
   let best = "";
+  let lastErr = null;
   for (let i = 0; i < 3; i++) {
     try {
       const resp = __syncAwait(host.http.get(url, {
         headers: headers,
         timeout: TIMEOUT
       }));
+      if (resp && (resp.status < 200 || resp.status >= 300)) throw new Error("HTTP " + resp.status);
       const text = resp && resp.body ? String(resp.body) : "";
       if (text.length > best.length) best = text;
       if (text.indexOf("</html>") >= 0) return text;
     } catch (e) {
-      // 超时/网络抖动：换连接重试（对齐原 py）
+      lastErr = e;
+      if (/HTTP\s*(401|403|429|451)\b/i.test(str(e && e.message))) throw e;
     }
   }
+  if (!best && lastErr) throw lastErr;
   return best;
 }
 function parseCards(html) {
@@ -1116,8 +1120,8 @@ function __idjCategories(force) {
       }
     } catch (e) {}
   }
-  var home = __idjCall("home", {}, true);
-  var list = (home && home.categories) || [];
+  // These category IDs are defined locally; do not request the home page for them.
+  var list = CLASSES.slice();
   var out = [];
   var seen = {};
   for (var i = 0; i < list.length; i++) {

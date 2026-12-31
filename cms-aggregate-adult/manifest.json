@@ -1,13 +1,12 @@
 {
   "id": "cms-aggregate-adult",
   "name": "🔞采集站聚合成人版",
-  "version": "1.0.0",
-  "description": "聚合 25 个 MacCMS 成人采集站，纯 443 端口站点优先，首页支持 18 站轮换池、每页 8 站并发抢答混排 5 站，内置直连与 4 节点 API 中转容灾池（pz.v88.qzz.io + 3 组 1win 转发服务）自适应切换、防脚本超时与友好断网提示，支持番号跨站聚合并将各采集站直链映射为可切换及自动降级的画质档位。采集站源表及中转代理服务引用致谢：hafrey1/LunaTV-config (https://github.com/hafrey1/LunaTV-config)",
+  "version": "1.0.1",
+  "description": "聚合 25 个 MacCMS 成人采集站，纯 443 端口站点优先，首页支持 18 站轮换池、首页按时间预算获取并混排可用结果，内置直连与 3 节点既有 API 中转容灾池自适应切换、防脚本超时与友好断网提示，支持番号跨站聚合并将各采集站直链映射为可切换及自动降级的画质档位。采集站源表及中转代理服务引用致谢：hafrey1/LunaTV-config (https://github.com/hafrey1/LunaTV-config)",
   "runtime": "js",
   "api": 1,
   "adult": true,
   "hosts": [
-    "pz.v88.qzz.io",
     "jiashu.1win.eu.org",
     "j.1win.ddns-ip.net",
     "j.1win.ip-ddns.com",
@@ -78,7 +77,7 @@
     "fxfexwiudsx.com",
     "ergeirfmdfas.com"
   ],
-  "baseUrl": "https://pz.v88.qzz.io",
+  "baseUrl": "https://api.douapi.cc",
   "browserFetch": false,
   "capabilities": [
     "search"

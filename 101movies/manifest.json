@@ -1,7 +1,7 @@
 {
   "id": "101movies",
   "name": "101Movies",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "101Movies 影视与剧集点播源（多线路优选、实测探活与内嵌广告切片剔除）",
   "runtime": "js",
   "api": 1,

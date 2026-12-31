@@ -6,7 +6,6 @@ var __hgSourceId = "cms-aggregate-adult";
 var __hgInfo = {
   "name": "🔞采集站聚合成人版",
   "origins": [
-    "https://pz.v88.qzz.io",
     "https://jiashu.1win.eu.org",
     "https://j.1win.ddns-ip.net",
     "https://j.1win.ip-ddns.com",
@@ -80,7 +79,7 @@ var __hgInfo = {
     "https://ergeirfmdfas.com"
   ],
   "publishOrigins": [],
-  "baseUrl": "https://pz.v88.qzz.io",
+  "baseUrl": "https://api.douapi.cc",
   "limits": {
     "timeoutMs": 15000
   },
@@ -1072,10 +1071,6 @@ var __hgSourceModule = { exports: {} };
 
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36";
 var RELAYS = [{
-  id: "pz",
-  mode: "query",
-  base: "https://pz.v88.qzz.io/?url="
-}, {
   id: "w1",
   mode: "prefix",
   base: "https://jiashu.1win.eu.org/"
@@ -1898,8 +1893,15 @@ function decodeVideoId(id) {
 function appendQuery(api, qs) {
   return api + (api.indexOf("?") === -1 ? "?" : "&") + qs;
 }
+function isAccessDenied(error) {
+  return !!(error && error._accessDenied) || /HTTP\s*(?:401|403|429|451)\b/i.test(String(error && error.message || error || ""));
+}
 function parseJsonResponse(res) {
-  if (!res.ok) throw new Error("HTTP " + res.status);
+  if (!res.ok) {
+    var error = new Error("HTTP " + res.status);
+    error._accessDenied = [401,403,429,451].indexOf(Number(res.status)) >= 0;
+    throw error;
+  }
   var data;
   try {
     data = JSON.parse(String(res.text || "{}"));
@@ -1936,7 +1938,7 @@ function fetchViaRelay(api, qs, timeoutMs, healthMap, t0, deadlineMs, relayOffse
     (function (idx) {
       var relay = pool[(offset + idx) % pool.length];
       p = p.catch(function (prevErr) {
-        if (idx > 0 && !hasTimeBudget(t0, deadlineMs)) throw prevErr;
+        if (idx > 0 && (isAccessDenied(prevErr) || !hasTimeBudget(t0, deadlineMs))) throw prevErr;
         var reqTimeout = idx === 0 ? timeoutMs || 2500 : Math.min(timeoutMs || 2200, 2200);
         return host.fetchAsync({
           url: buildRelayUrl(relay, target),
@@ -1983,14 +1985,14 @@ function fetchCmsJson(site, qs, opts) {
         viaRelay: false
       };
     }, function (err) {
-      if (skipMirrors || !site.mirrors || !site.mirrors.length || !hasTimeBudget(t0, deadlineMs)) {
+      if (isAccessDenied(err) || skipMirrors || !site.mirrors || !site.mirrors.length || !hasTimeBudget(t0, deadlineMs)) {
         throw err;
       }
       var p = Promise.reject(err);
       for (var i = 0; i < site.mirrors.length; i++) {
         (function (m) {
           p = p.catch(function (prevErr) {
-            if (!hasTimeBudget(t0, deadlineMs)) throw prevErr;
+            if (isAccessDenied(prevErr) || !hasTimeBudget(t0, deadlineMs)) throw prevErr;
             return fetchSingleEndpoint(m.api, m.origin, qs, Math.min(dirTimeout, 2200)).then(function (data) {
               return {
                 data: data,
@@ -2010,7 +2012,7 @@ function fetchCmsJson(site, qs, opts) {
         viaRelay: true
       };
     }, function (err) {
-      if (forceRelay || !hasTimeBudget(t0, deadlineMs)) {
+      if (isAccessDenied(err) || forceRelay || !hasTimeBudget(t0, deadlineMs)) {
         err._relayFailed = true;
         throw err;
       }
@@ -2021,7 +2023,7 @@ function fetchCmsJson(site, qs, opts) {
     });
   }
   return tryDirectWithMirrors(timeoutMs).catch(function (err) {
-    if (!relayReady || !hasTimeBudget(t0, deadlineMs)) throw err;
+    if (isAccessDenied(err) || !relayReady || !hasTimeBudget(t0, deadlineMs)) throw err;
     return fetchViaRelay(site.api, qs, Math.min(timeoutMs, 2500), healthMap, t0, deadlineMs, relayOffset, maxRelayTries).then(function (data) {
       return {
         data: data,
@@ -2064,7 +2066,7 @@ function mapLimit(items, limit, fn) {
     return results;
   });
 }
-function raceUntil(items, fn, shouldFinish) {
+function raceUntil(items, fn, shouldFinish, shouldStop) {
   if (!items || !items.length) return Promise.resolve([]);
   return new Promise(function (resolve) {
     var total = items.length;
@@ -2082,6 +2084,10 @@ function raceUntil(items, fn, shouldFinish) {
       resolve(out);
     }
     for (var i = 0; i < total; i++) {
+      // The compatibility Promise executes callbacks synchronously.
+      // Do not issue more requests once the wave has settled or expired.
+      if (done) break;
+      if (shouldStop && shouldStop()) { finishNow(); break; }
       (function (item, idx) {
         Promise.resolve().then(function () {
           return fn(item, idx);
@@ -2523,7 +2529,11 @@ function runFastHomeWave(sites, page, size, opts, healthUpdates, targetOk) {
       throw err;
     });
   }, function (fulfilled) {
-    return fulfilled.length >= minOk;
+    var itemCount = 0;
+    for (var i = 0; i < fulfilled.length; i++) itemCount += fulfilled[i].page.items.length;
+    return fulfilled.length >= minOk || itemCount >= size;
+  }, function () {
+    return !hasTimeBudget(opts.t0, opts.deadlineMs);
   }).then(function (settled) {
     var buckets = [];
     var maxPages = 0;
@@ -2531,8 +2541,10 @@ function runFastHomeWave(sites, page, size, opts, healthUpdates, targetOk) {
     var okCount = 0;
     var anyRelay = false;
     var relayFailed = false;
+    var anyAccessDenied = false;
     for (var i = 0; i < settled.length; i++) {
       if (settled[i].status !== "fulfilled") {
+        if (isAccessDenied(settled[i].reason)) anyAccessDenied = true;
         if (settled[i].reason && settled[i].reason._relayFailed) relayFailed = true;
         continue;
       }
@@ -2549,7 +2561,8 @@ function runFastHomeWave(sites, page, size, opts, healthUpdates, targetOk) {
       maxPages: maxPages,
       sumTotal: sumTotal,
       anyRelay: anyRelay,
-      relayFailed: relayFailed
+      relayFailed: relayFailed,
+      anyAccessDenied: anyAccessDenied
     };
   });
 }
@@ -2666,7 +2679,7 @@ module.exports = {
         updateHealthBatch(healthMap, updates, relayState);
         throw makeUserError(NET_ERR_HOME);
       }
-      var tryRelayWave2 = !preferRelay && !isRelayCoolingDown(healthMap, nowSec);
+      var tryRelayWave2 = !w1.anyAccessDenied && !preferRelay && !isRelayCoolingDown(healthMap, nowSec);
       var wave2Sites = tryRelayWave2 ? wave1Sites.slice(0, 6) : pickRotatingSlice(sortSitesByHealth(HOME_BACKUP_POOL, healthMap), page, 6);
       var wave2Opts = {
         timeoutMs: 2500,
@@ -3825,8 +3838,8 @@ function __hgCatalogPage(page, category) {
   if (!__hgCategoryExists(categoryId)) throw new Error("未知分类");
   var list = __hgCategories(false);
   var categoryName = __hgCategoryName(categoryId);
-  if (!categoryId && list.length) categoryId = list[0].id;
-  if (!categoryName) categoryName = __hgCategoryName(categoryId) || (list.length ? list[0].name : "");
+  if (!categoryId && !__hgSourceFunction("home") && list.length) categoryId = list[0].id;
+  if (!categoryName && categoryId) categoryName = __hgCategoryName(categoryId);
   var input = {
     page: page,
     size: 20,
