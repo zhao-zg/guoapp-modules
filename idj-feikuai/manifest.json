@@ -1,7 +1,7 @@
 {
   "id": "idj-feikuai",
   "name": "飞快TV",
-  "version": "1.0.461",
+  "version": "1.0.462",
   "description": "飞快TV（feikuai.in）。分类与原 py 1:1：写死电影/剧集/综艺/动漫 4 个分类，HTML 正则解析列表/详情/搜索，播放页按原 py 多路顺序现取 m3u8/mp4 直链。1.0.450：加筛选（类型/剧情/地区/语言/年份/字母/排序）、详情演员 cast、备注 badges（HD/中字/完结等）、集名归一化为纯数字。1.0.461：修集数——多线路同集去重（冬至 180→36 集），电影单集合并为一集“正片”。",
   "runtime": "js",
   "api": 1,
@@ -62,9 +62,7 @@
     "www.mdzypic.com"
   ],
   "capabilities": [
-    "search",
-    "cover",
-    "metadata"
+    "search"
   ],
   "allowEmptyCatalog": true,
   "noHostRotation": true

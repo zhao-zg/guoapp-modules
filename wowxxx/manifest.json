@@ -3,9 +3,7 @@
   "api": 1,
   "baseUrl": "https://www.wowxxx.to",
   "capabilities": [
-    "search",
-    "cover",
-    "metadata"
+    "search"
   ],
   "description": "WOWXXX：免費高級片聚合站，片商／女優／類別／搜尋，2160p／720p／480p 直鏈 MP4 播放",
   "hosts": [
@@ -17,5 +15,5 @@
   "id": "wowxxx",
   "name": "WOWXXX",
   "runtime": "js",
-  "version": "1.0.325"
+  "version": "1.0.326"
 }

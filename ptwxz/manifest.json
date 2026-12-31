@@ -1,7 +1,7 @@
 {
   "id": "ptwxz",
   "name": "飘天文学",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "飘天文学（ptwxz.net）小说模块：九大分类、全本专区、榜单、搜索、书籍详情、目录与正文阅读",
   "runtime": "js",
   "api": 1,
@@ -32,8 +32,7 @@
     "novel",
     "search",
     "rankings",
-    "cover",
-    "metadata"
+    "cover"
   ],
   "rankings": [
     {
