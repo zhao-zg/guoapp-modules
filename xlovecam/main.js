@@ -495,11 +495,23 @@ function suggestions(query) {
   }
 }
 
-function recommendations(genre, cursor, seen) {
-  let offset = parseInt(cursor, 10);
-  if (isNaN(offset) || offset < 0) {
-    offset = 0;
+// The host validates a saved recommendation cursor before opening the feed.
+function recommendationOffset(cursor) {
+  if (cursor == null) return 0;
+  if (typeof cursor === "string" && /^\d+$/.test(cursor)) cursor = Number(cursor);
+  if (!Number.isSafeInteger(cursor) || cursor < 0) {
+    throw new Error("无效的推荐分页游标");
   }
+  return cursor;
+}
+
+function validRecommendation(genre, cursor) {
+  // This feed is not split by genre. Cursor validation must not make requests.
+  recommendationOffset(cursor);
+}
+
+function recommendations(genre, cursor, seen) {
+  const offset = recommendationOffset(cursor);
   const exclude = {};
   if (Array.isArray(seen)) {
     for (let i = 0; i < seen.length; i++) {
@@ -681,6 +693,7 @@ module.exports = {
   detail: detail,
   resolveMedia: resolveMedia,
   suggestions: suggestions,
+  validRecommendation: validRecommendation,
   recommendations: recommendations,
   coverAddress: coverAddress
 };

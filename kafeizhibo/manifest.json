@@ -3,8 +3,7 @@
   "api": 1,
   "baseUrl": "https://kafeizhibo.cc",
   "capabilities": [
-    "search",
-    "cover"
+    "search"
   ],
   "coverAspect": "landscape",
   "description": "咖啡體育：體育賽事直播＋錄像回放（足球／籃球／NBA），直播與錄像都是一條信號一條線路（原聲在前），錄像含 NBA 分類（轉自小多倉庫版）",
@@ -27,5 +26,5 @@
   "livePublic": true,
   "name": "咖啡體育",
   "runtime": "js",
-  "version": "1.0.344"
+  "version": "1.0.345"
 }

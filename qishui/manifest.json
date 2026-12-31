@@ -3,9 +3,7 @@
   "api": 1,
   "baseUrl": "https://noyboiwy.com",
   "capabilities": [
-    "search",
-    "cover",
-    "metadata"
+    "search"
   ],
   "description": "汽水短劇：AI 短劇／漫劇／換臉／魔改／真人短劇，訪客會話 HLS 播放（封面為站方加密圖，可能顯示佔位圖）",
   "hosts": [
@@ -18,5 +16,5 @@
   "name": "汽水短劇",
   "runtime": "js",
   "shortDrama": true,
-  "version": "1.0.337"
+  "version": "1.0.338"
 }

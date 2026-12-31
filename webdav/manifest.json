@@ -8,7 +8,6 @@
     "comic",
     "novel",
     "cover",
-    "metadata",
     "mediaAuth"
   ],
   "description": "连接你的 WebDAV 服务器浏览和播放视频、看漫画、读 EPUB 小说（同名 srt／ass 字幕自动加载；在模块页的「站源登录与参数」中填写服务器地址、账号和起始路径）",
@@ -57,5 +56,5 @@
       "type": "toggle"
     }
   ],
-  "version": "1.0.437"
+  "version": "1.0.438"
 }
